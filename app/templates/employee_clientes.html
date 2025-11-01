@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Clientes</h3>
+  <a class="btn btn-success" href="{{ url_for('employee.nuevo_cliente') }}">Nuevo cliente</a>
+</div>
+<table class="table">
+  <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Saldo</th></tr></thead>
+  <tbody>
+    {% for c in clientes %}
+    <tr>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.telefono }}</td>
+      <td>{{ c.correo }}</td>
+      <td>{{ '%.2f'|format(c.saldo_pendiente) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
